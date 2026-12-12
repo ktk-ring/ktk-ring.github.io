@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 
-Sitemap: https://ktkring.com/sitemap.xml
+Sitemap: https://www.ktkring.com/sitemap.xml
