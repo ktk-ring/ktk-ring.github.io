@@ -4,11 +4,10 @@ import LegacyRedirect from '../components/LegacyRedirect';
 import { ServiceIcon, ServiceLink } from '../components/ServiceLink';
 import { categories, works } from '../data/works';
 import { serviceGroups, services } from '../data/services';
+import { youtubeId, youtubeThumbnail } from '../data/youtube';
 import styles from '../styles/Home.module.css';
 
 const step = (i: number) => ({ '--i': i }) as React.CSSProperties;
-
-const youtubeId = (href?: string) => href?.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{11})/)?.[1];
 
 const years = works.map((w) => w.year);
 const firstYear = Math.min(...years);
@@ -52,7 +51,14 @@ export default function Home() {
             {previews.map(({ w, id }) => (
               <li key={w.title}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width={480} height={270} loading="lazy" />
+                <img
+                  {...youtubeThumbnail(id)}
+                  sizes="(max-width: 900px) 45vw, 310px"
+                  alt=""
+                  width={480}
+                  height={270}
+                  loading="lazy"
+                />
               </li>
             ))}
           </ul>

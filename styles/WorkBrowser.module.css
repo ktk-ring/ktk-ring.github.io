@@ -10,10 +10,16 @@
 .legend {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 20px;
   margin-bottom: 24px;
   font-size: 14px;
   color: var(--muted);
+}
+
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .legendMark {
@@ -26,6 +32,15 @@
   color: var(--fg);
   background: var(--glass);
   box-shadow: var(--glass-edge);
+}
+
+/* 재생 표시. 삼각형은 무게중심이 왼쪽이라 살짝 오른쪽으로 민다 */
+.playIcon {
+  display: block;
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+  transform: translateX(1px);
 }
 
 .filters {
@@ -289,6 +304,13 @@
   position: sticky;
   top: 96px;
   align-self: start;
+}
+
+/* 상단에 연도 바가 있는 폭에서는 그 아래에 멈춘다 */
+@media (max-width: 1099.98px) {
+  .yearTitle {
+    top: 144px;
+  }
 }
 
 .grid {

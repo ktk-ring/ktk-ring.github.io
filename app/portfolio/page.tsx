@@ -41,8 +41,13 @@ export default function Portfolio() {
         <p className="eyebrow reveal" style={step(0)}>01 · Portfolio</p>
         <h1 className="reveal" style={step(1)}>작업 포트폴리오</h1>
         <p className="role reveal" style={step(2)}>3D · VFX · 테크니컬 아티스트</p>
+      </header>
 
-        <dl className="tools reveal" style={step(3)}>
+      <WorkBrowser />
+
+      <section className="tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">TOOLS</h2>
+        <dl>
           {tools.map((group) => (
             <div key={group.label} className="tool-group">
               <dt>{group.label}</dt>
@@ -56,9 +61,7 @@ export default function Portfolio() {
             </div>
           ))}
         </dl>
-      </header>
-
-      <WorkBrowser />
+      </section>
 
       <ContactSection />
     </main>

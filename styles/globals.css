@@ -72,6 +72,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* 영상 창이 열려 있는 동안 뒤 페이지 스크롤을 막는다. 스크롤바 자리는 남겨 화면이 밀리지 않게 한다 */
+html.scroll-lock {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 /* 첫 로딩 시에만 순서대로 떠오르는 등장 효과 (--i 값 × 70ms 만큼 지연).
    위치는 길게 감속하고, 투명도는 앞쪽 40% 안에 다 차오르게 해서 글자가 흐릿하게 오래 남지 않게 한다 */
 .reveal {
@@ -227,10 +233,26 @@ img {
   color: var(--muted);
 }
 
+/* 사용 도구: 작업 목록 다음, Contact 앞. Contact와 같은 두 칸 배치 */
 .tools {
   display: grid;
-  gap: 14px;
-  margin: 36px 0 0;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  margin-top: 40px;
+  padding: 64px 0 24px;
+  box-shadow: inset 0 1px 0 var(--hairline);
+}
+
+.tools h2 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tools dl {
+  display: grid;
+  gap: 20px;
+  margin: 0;
 }
 
 .tool-group {
@@ -353,6 +375,7 @@ img {
     flex-basis: auto;
   }
 
+  .tools,
   .contact {
     grid-template-columns: 1fr;
     gap: 20px;

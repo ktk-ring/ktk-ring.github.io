@@ -1,8 +1,10 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { categories, works, type CategoryId, type Work } from '../data/works';
+import { youtubeId, youtubeThumbnail } from '../data/youtube';
+import VideoPlayer, { type PlayingVideo } from './VideoPlayer';
 import styles from '../styles/WorkBrowser.module.css';
 
 type Filter = CategoryId | 'all';
@@ -40,10 +42,11 @@ function groupsFor(filter: Filter) {
 const idle = (groups: [number, Work[]][]): RenderedYear[] =>
   groups.map(([year, items]) => ({ year, items, status: 'idle' as const }));
 
-function youtubeThumbnail(href?: string) {
-  const id = href?.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{11})/)?.[1];
-  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : undefined;
-}
+const PlayIcon = () => (
+  <svg className={styles.playIcon} viewBox="0 0 10 10" aria-hidden="true">
+    <path d="M1 0.5v9l8-4.5z" />
+  </svg>
+);
 
 /**
  * href 종류에 따라 새 탭 링크 / 같은 탭 링크 / 일반 박스로 감싼다.
@@ -53,11 +56,13 @@ function Wrapper({
   work: w,
   className,
   style,
+  onClick,
   children,
 }: {
   work: Work;
   className: string;
   style?: React.CSSProperties;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
   children: React.ReactNode;
 }) {
   if (!w.href)
@@ -72,6 +77,7 @@ function Wrapper({
       href={w.href}
       className={className}
       style={style}
+      onClick={onClick}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       {children}
@@ -79,21 +85,46 @@ function Wrapper({
   );
 }
 
-function WorkCard({ work: w }: { work: Work }) {
-  const thumbnail = youtubeThumbnail(w.href);
+function WorkCard({ work: w, onPlay }: { work: Work; onPlay: (video: PlayingVideo) => void }) {
+  const videoId = youtubeId(w.href);
+  const thumbRef = useRef<HTMLImageElement>(null);
+
+  // 그냥 누르면 페이지 안에서 재생하고, Ctrl · 가운데 클릭 등은 원래 링크대로 유튜브를 새 탭으로 연다
+  const play = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!videoId || !w.href || !thumbRef.current) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onPlay({
+      id: videoId,
+      title: w.title,
+      meta: [w.year, w.role ?? (w.personal ? '개인 작업' : '')].filter(Boolean).join(' · '),
+      href: w.href,
+      thumb: thumbRef.current,
+    });
+  };
+
   const className = [styles.card, w.href ? styles.link : ''].filter(Boolean).join(' ');
 
   const body = (
     <>
-      {thumbnail && (
+      {videoId && (
         <span className={styles.thumbFrame}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={styles.thumb} src={thumbnail} alt="" loading="lazy" width={480} height={270} />
+          <img
+            ref={thumbRef}
+            className={styles.thumb}
+            {...youtubeThumbnail(videoId)}
+            sizes="(max-width: 720px) calc(100vw - 48px), 400px"
+            alt=""
+            loading="lazy"
+            width={480}
+            height={270}
+          />
         </span>
       )}
       <span className={styles.title}>{w.title}</span>
       {w.href && (
-        <span className={styles.arrow} aria-hidden="true">↗</span>
+        <span className={styles.arrow} aria-hidden="true">{videoId ? <PlayIcon /> : '↗'}</span>
       )}
       {w.role && <span className={styles.role}>{w.role}</span>}
       {(w.tags.length > 0 || w.personal) && (
@@ -106,14 +137,19 @@ function WorkCard({ work: w }: { work: Work }) {
       )}
       {w.href && (
         <span className={styles.cta}>
-          작업 보기 <span className="nudge">→</span>
+          {videoId ? '영상 보기' : '사이트 열기'} <span className="nudge">→</span>
         </span>
       )}
     </>
   );
 
   return (
-    <Wrapper work={w} className={className} style={{ '--vt': `work-${works.indexOf(w)}` } as React.CSSProperties}>
+    <Wrapper
+      work={w}
+      className={className}
+      style={{ '--vt': `work-${works.indexOf(w)}` } as React.CSSProperties}
+      onClick={videoId ? play : undefined}
+    >
       {body}
     </Wrapper>
   );
@@ -122,6 +158,8 @@ function WorkCard({ work: w }: { work: Work }) {
 export default function WorkBrowser() {
   const [filter, setFilter] = useState<Filter>('all');
   const urlFilterRef = useRef<string | null>(null);
+  const [playing, setPlaying] = useState<PlayingVideo | null>(null);
+  const stopPlaying = useCallback(() => setPlaying(null), []);
 
   // 주소의 ?category= 값을 필터에 반영 (정적 배포라 마운트 후에 읽는다)
   useEffect(() => {
@@ -342,12 +380,18 @@ export default function WorkBrowser() {
       <section id="works" ref={sectionRef} aria-labelledby="works-title">
         <h2 id="works-title" className={styles.srOnly}>작업물</h2>
 
-        <p className={`${styles.legend} reveal`} style={step(5)}>
-          <span className={styles.legendMark} aria-hidden="true">↗</span>
-          표시가 있는 작업은 클릭하면 작업을 볼 수 있습니다.
+        <p className={`${styles.legend} reveal`} style={step(3)}>
+          <span>
+            <span className={styles.legendMark} aria-hidden="true"><PlayIcon /></span>
+            영상 재생
+          </span>
+          <span>
+            <span className={styles.legendMark} aria-hidden="true">↗</span>
+            사이트 열기
+          </span>
         </p>
 
-        <div className={`${styles.filters} reveal`} style={step(6)} role="group" aria-label="작업 분류">
+        <div className={`${styles.filters} reveal`} style={step(4)} role="group" aria-label="작업 분류">
           {options.map((o) => (
             <button
               key={o.id}
@@ -369,7 +413,7 @@ export default function WorkBrowser() {
             key={year}
             id={`year-${year}`}
             className={`${styles.yearWrap} ${statusClass(status)} ${introDone ? '' : 'reveal'}`}
-            style={introDone ? undefined : step(7 + Math.min(index, 3))}
+            style={introDone ? undefined : step(5 + Math.min(index, 3))}
             aria-hidden={status === 'leaving' ? true : undefined}
           >
             <div className={styles.yearInner}>
@@ -380,7 +424,7 @@ export default function WorkBrowser() {
                 <ul className={styles.grid}>
                   {items.map((w, i) => (
                     <li key={`${year}-${w.title}`} style={{ '--n': Math.min(i + 1, 8) } as React.CSSProperties}>
-                      <WorkCard work={w} />
+                      <WorkCard work={w} onPlay={setPlaying} />
                     </li>
                   ))}
                 </ul>
@@ -443,6 +487,8 @@ export default function WorkBrowser() {
           </a>
         ))}
       </nav>
+
+      {playing && <VideoPlayer video={playing} onClosed={stopPlaying} />}
     </>
   );
 }

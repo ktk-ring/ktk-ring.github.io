@@ -95,7 +95,7 @@ export const works: Work[] = [
 
   // 2023
   { title: '2023 디지털아트전공 소개영상 VFX', year: 2023, tags: ['3d'] },
-  { title: '2024 서울예대 축제 ‘디아청과’ 홍보영상', year: 2023, tags: ['3d'] },
+  { title: '2023 서울예대 축제 ‘디아청과’ 홍보영상', year: 2023, tags: ['3d'] },
   { title: '삼성전자 에어드레서 제품 영상', year: 2023, tags: ['3d'] },
   { title: 'MECSEED 모바일 액세서리 제품 소개 이미지', year: 2023, tags: ['3d'] },
   { title: '전공학회 주요 행사 포스터 다수', year: 2023, tags: ['design'] },

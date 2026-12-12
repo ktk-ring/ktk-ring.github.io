@@ -5,7 +5,7 @@ import SiteFooter from "../components/SiteFooter";
 import { pageMetadata } from "../data/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ktkring.com"),
+  metadataBase: new URL("https://www.ktkring.com"),
   keywords: ["김태균", "ktk_ring", "포트폴리오", "3D", "VFX", "테크니컬 아티스트", "모션그래픽", "미디어아트"],
   ...pageMetadata({
     title: "김태균 | KTK RING",
@@ -29,7 +29,7 @@ const personJsonLd = {
   name: "김태균",
   alternateName: "ktk_ring",
   jobTitle: "3D · VFX · Technical Artist",
-  url: "https://ktkring.com",
+  url: "https://www.ktkring.com",
   sameAs: ["https://www.instagram.com/ktk_ring", "https://www.youtube.com/@ktk_ring"],
 };
 
