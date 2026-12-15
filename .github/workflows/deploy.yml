@@ -1,0 +1,34 @@
+# main에 푸시되면 빌드해서 gh-pages 브랜치에 올린다 (사이트 반영까지 1~2분).
+# 하는 일은 로컬의 `npm run deploy`와 같다 (scripts/deploy.mjs를 그대로 돌린다).
+# 빌드가 실패하면 gh-pages는 그대로라 사이트는 바뀌지 않는다.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 배포가 겹치지 않게 차례로 돌린다 (진행 중인 배포는 끊지 않는다)
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: gh-pages에 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/deploy.mjs
