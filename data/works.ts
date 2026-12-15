@@ -168,6 +168,7 @@ export const works: Work[] = [
     title: 'soyoung - 도마도 뮤직비디오',
     year: 2026,
     tags: ['2d'],
+    role: '뮤직비디오 편집감독',
     href: 'https://youtu.be/jK8eWyysF_o',
   },
   { title: '2026 종이접기 페스티벌 아쿠아리움 미디어파사드', year: 2026, tags: ['2d'] },
