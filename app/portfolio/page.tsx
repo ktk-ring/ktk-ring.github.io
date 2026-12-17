@@ -1,6 +1,8 @@
 import WorkBrowser from '../../components/WorkBrowser';
 import ContactSection from '../../components/ContactSection';
 import { pageMetadata } from '../../data/site';
+import { works } from '../../data/works';
+import { thumbnailWidths, youtubeId } from '../../data/youtube';
 
 export const metadata = pageMetadata({
   title: 'Portfolio | 김태균',
@@ -34,7 +36,11 @@ const tools: { label: string; items: string[] }[] = [
 
 const step = (i: number) => ({ '--i': i }) as React.CSSProperties;
 
-export default function Portfolio() {
+const videoIds = works.map((w) => youtubeId(w.href)).filter((id): id is string => !!id);
+
+export default async function Portfolio() {
+  const widths = await thumbnailWidths(videoIds);
+
   return (
     <main className="container has-toc">
       <header className="hero">
@@ -43,7 +49,7 @@ export default function Portfolio() {
         <p className="role reveal" style={step(2)}>3D · VFX · 테크니컬 아티스트</p>
       </header>
 
-      <WorkBrowser />
+      <WorkBrowser thumbWidths={widths} />
 
       <section className="tools" aria-labelledby="tools-title">
         <h2 id="tools-title">TOOLS</h2>

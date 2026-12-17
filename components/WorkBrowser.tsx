@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { categories, works, type CategoryId, type Work } from '../data/works';
-import { youtubeId, youtubeThumbnail } from '../data/youtube';
+import { youtubeId, youtubeThumbnail, type ThumbnailWidths } from '../data/youtube';
 import VideoPlayer, { type PlayingVideo } from './VideoPlayer';
 import styles from '../styles/WorkBrowser.module.css';
 
@@ -85,7 +85,15 @@ function Wrapper({
   );
 }
 
-function WorkCard({ work: w, onPlay }: { work: Work; onPlay: (video: PlayingVideo) => void }) {
+function WorkCard({
+  work: w,
+  thumbWidths,
+  onPlay,
+}: {
+  work: Work;
+  thumbWidths: ThumbnailWidths;
+  onPlay: (video: PlayingVideo) => void;
+}) {
   const videoId = youtubeId(w.href);
   const thumbRef = useRef<HTMLImageElement>(null);
 
@@ -113,7 +121,7 @@ function WorkCard({ work: w, onPlay }: { work: Work; onPlay: (video: PlayingVide
           <img
             ref={thumbRef}
             className={styles.thumb}
-            {...youtubeThumbnail(videoId)}
+            {...youtubeThumbnail(videoId, thumbWidths[videoId])}
             sizes="(max-width: 720px) calc(100vw - 48px), 400px"
             alt=""
             loading="lazy"
@@ -155,7 +163,7 @@ function WorkCard({ work: w, onPlay }: { work: Work; onPlay: (video: PlayingVide
   );
 }
 
-export default function WorkBrowser() {
+export default function WorkBrowser({ thumbWidths }: { thumbWidths: ThumbnailWidths }) {
   const [filter, setFilter] = useState<Filter>('all');
   const urlFilterRef = useRef<string | null>(null);
   const [playing, setPlaying] = useState<PlayingVideo | null>(null);
@@ -424,7 +432,7 @@ export default function WorkBrowser() {
                 <ul className={styles.grid}>
                   {items.map((w, i) => (
                     <li key={`${year}-${w.title}`} style={{ '--n': Math.min(i + 1, 8) } as React.CSSProperties}>
-                      <WorkCard work={w} onPlay={setPlaying} />
+                      <WorkCard work={w} thumbWidths={thumbWidths} onPlay={setPlaying} />
                     </li>
                   ))}
                 </ul>

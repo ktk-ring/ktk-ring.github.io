@@ -4,7 +4,7 @@ import LegacyRedirect from '../components/LegacyRedirect';
 import { ServiceIcon, ServiceLink } from '../components/ServiceLink';
 import { categories, works } from '../data/works';
 import { serviceGroups, services } from '../data/services';
-import { youtubeId, youtubeThumbnail } from '../data/youtube';
+import { thumbnailWidths, youtubeId, youtubeThumbnail } from '../data/youtube';
 import styles from '../styles/Home.module.css';
 
 const step = (i: number) => ({ '--i': i }) as React.CSSProperties;
@@ -22,7 +22,9 @@ const previews = works
 
 const categoryCounts = categories.map((c) => ({ ...c, count: works.filter((w) => w.tags.includes(c.id)).length }));
 
-export default function Home() {
+export default async function Home() {
+  const widths = await thumbnailWidths(previews.map((p) => p.id));
+
   return (
     <main className="container">
       <LegacyRedirect />
@@ -52,7 +54,7 @@ export default function Home() {
               <li key={w.title}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  {...youtubeThumbnail(id)}
+                  {...youtubeThumbnail(id, widths[id])}
                   sizes="(max-width: 900px) 45vw, 310px"
                   alt=""
                   width={480}
