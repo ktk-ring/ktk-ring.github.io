@@ -130,22 +130,22 @@ function WorkCard({
           />
         </span>
       )}
-      <span className={styles.title}>{w.title}</span>
+      <span className={styles.text}>
+        <span className={styles.title}>{w.title}</span>
+        {w.role && <span className={styles.role}>{w.role}</span>}
+      </span>
       {w.href && (
-        <span className={styles.arrow} aria-hidden="true">{videoId ? <PlayIcon /> : '↗'}</span>
+        <span className={styles.arrow}>
+          <span aria-hidden="true">{videoId ? <PlayIcon /> : '↗'}</span>
+          <span className={styles.srOnly}>{videoId ? '영상 재생' : '사이트 열기'}</span>
+        </span>
       )}
-      {w.role && <span className={styles.role}>{w.role}</span>}
       {(w.tags.length > 0 || w.personal) && (
         <span className={styles.meta}>
           {w.tags.map((t) => (
             <span key={t} className={styles.tag}>{labelOf[t]}</span>
           ))}
           {w.personal && <span className={styles.personal}>Personal</span>}
-        </span>
-      )}
-      {w.href && (
-        <span className={styles.cta}>
-          {videoId ? '영상 보기' : '사이트 열기'} <span className="nudge">→</span>
         </span>
       )}
     </>
@@ -388,18 +388,7 @@ export default function WorkBrowser({ thumbWidths }: { thumbWidths: ThumbnailWid
       <section id="works" ref={sectionRef} aria-labelledby="works-title">
         <h2 id="works-title" className={styles.srOnly}>작업물</h2>
 
-        <p className={`${styles.legend} reveal`} style={step(3)}>
-          <span>
-            <span className={styles.legendMark} aria-hidden="true"><PlayIcon /></span>
-            영상 재생
-          </span>
-          <span>
-            <span className={styles.legendMark} aria-hidden="true">↗</span>
-            사이트 열기
-          </span>
-        </p>
-
-        <div className={`${styles.filters} reveal`} style={step(4)} role="group" aria-label="작업 분류">
+        <div className={`${styles.filters} reveal`} style={step(3)} role="group" aria-label="작업 분류">
           {options.map((o) => (
             <button
               key={o.id}
@@ -421,7 +410,7 @@ export default function WorkBrowser({ thumbWidths }: { thumbWidths: ThumbnailWid
             key={year}
             id={`year-${year}`}
             className={`${styles.yearWrap} ${statusClass(status)} ${introDone ? '' : 'reveal'}`}
-            style={introDone ? undefined : step(5 + Math.min(index, 3))}
+            style={introDone ? undefined : step(4 + Math.min(index, 3))}
             aria-hidden={status === 'leaving' ? true : undefined}
           >
             <div className={styles.yearInner}>

@@ -11,7 +11,8 @@
 .inner {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 0 var(--gutter-r) 0 var(--gutter);
+  /* 본문은 목차가 있는 페이지에서 오른쪽을 비우지만(--gutter-r), 메뉴는 어느 페이지에서나 같은 자리에 둔다 */
+  padding: 0 var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;

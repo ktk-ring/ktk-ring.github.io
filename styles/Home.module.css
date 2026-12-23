@@ -170,16 +170,25 @@
   transform: scale(0.96);
 }
 
+/* 옆 포트폴리오 입구가 더 길면 줄마다 남는 높이를 나눠 가져 아래가 비지 않게 한다 */
 .doorServices {
   position: relative;
   z-index: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
   margin-top: 10px;
 }
 
+.doorServices li {
+  display: flex;
+  flex: 1;
+}
+
 .doorService {
   display: flex;
+  flex: 1;
+  min-width: 0;
   align-items: center;
   gap: 16px;
   padding: 14px 4px;
