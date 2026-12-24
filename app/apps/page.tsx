@@ -6,7 +6,7 @@ import styles from '../../styles/Home.module.css';
 
 export const metadata = pageMetadata({
   title: 'Apps & Services | 김태균',
-  description: '김태균(ktk_ring)이 개발한 앱과 웹 서비스. Editables, 환승 열차 탐색, 워드샐러드 생성기 등',
+  description: '김태균(ktk_ring)이 개발한 앱과 웹 서비스. Editables, Writables, 환승 열차 탐색, 워드샐러드 생성기 등',
   path: '/apps/',
 });
 

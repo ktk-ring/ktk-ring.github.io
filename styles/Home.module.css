@@ -485,6 +485,7 @@
 
   .wide .serviceCard {
     display: flex;
+    gap: 18px;
     padding: 0 0 22px;
   }
 
