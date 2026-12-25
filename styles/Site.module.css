@@ -57,7 +57,7 @@
   background: var(--glass-hover);
 }
 
-.nav a[aria-current='page'] {
+.nav a[aria-current] {
   color: var(--fg);
   font-weight: 600;
   background: var(--glass-active);
@@ -114,5 +114,14 @@
   .footer .inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  /* 손가락으로 누를 자리 */
+  .footerLinks {
+    gap: 0 22px;
+  }
+
+  .footerLinks a {
+    padding: 7px 0;
   }
 }

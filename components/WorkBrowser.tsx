@@ -197,7 +197,7 @@ export default function WorkBrowser({ thumbWidths }: { thumbWidths: ThumbnailWid
     // View Transitions를 지원하면 카드 하나하나가 새 자리로 옮겨 가게 하고,
     // 아니면 연도 섹션이 접히고 열리는 기존 애니메이션을 쓴다
     const doc = document as Document & {
-      startViewTransition?: (update: () => void) => { finished: Promise<void> };
+      startViewTransition?: (update: () => void) => { ready: Promise<void>; finished: Promise<void> };
     };
     const section = sectionRef.current;
     if (!doc.startViewTransition || reducedMotion() || !section) {
@@ -222,6 +222,8 @@ export default function WorkBrowser({ thumbWidths }: { thumbWidths: ThumbnailWid
       });
       markNearViewport();
     });
+    // 전환 도중 화면 크기가 바뀌는 등으로 건너뛰면 ready가 실패한다. 필터는 이미 적용됐으므로 무시한다
+    transition.ready.catch(() => {});
     transition.finished.finally(() => {
       section.classList.remove(styles.vtActive);
       section.querySelectorAll<HTMLElement>('[data-vt]').forEach((el) => delete el.dataset.vt);

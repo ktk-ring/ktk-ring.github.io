@@ -14,7 +14,7 @@ const step = (i: number) => ({ '--i': i }) as React.CSSProperties;
 
 export default function Apps() {
   return (
-    <main className="container">
+    <main id="main" className="container">
       <header className="hero">
         <p className="eyebrow reveal" style={step(0)}>02 · Apps &amp; Services</p>
         <h1 className="reveal" style={step(1)}>앱 및 서비스</h1>

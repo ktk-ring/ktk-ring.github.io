@@ -152,3 +152,69 @@
     gap: 12px;
   }
 }
+
+/* ───────── 스크린샷 크게 보기 (ShotViewer) ───────── */
+
+.shotLayout {
+  --stage-w: min(100vw - 2 * var(--gutter), 1600px, (100dvh - 128px) * 16 / 10);
+}
+
+.shotStage {
+  aspect-ratio: 16 / 10;
+  background: #14161b;
+  cursor: zoom-out;
+}
+
+.shotStage img {
+  width: 100%;
+  height: 100%;
+}
+
+.shotCaption {
+  align-items: center;
+}
+
+.shotCaption p {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.shotCaption p span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 휴대폰을 세워 들면 화면 폭에 맞춘 그림은 글자를 읽을 수 없어, 크게 두고 옆으로 넘겨 본다 */
+@media (max-width: 720px) and (orientation: portrait) {
+  .shotStage {
+    width: 100%;
+    aspect-ratio: auto;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-radius: 0;
+  }
+
+  .shotStage img {
+    width: 880px;
+    max-width: none;
+    height: auto;
+  }
+
+  .shotCaption {
+    align-items: stretch;
+    width: calc(100vw - 2 * var(--gutter));
+  }
+
+  .shotCaption p {
+    justify-content: space-between;
+  }
+
+  .shotCaption .button {
+    flex: 1;
+  }
+}

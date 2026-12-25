@@ -11,30 +11,44 @@ export default function EditablesToc({ items }: { items: { id: string; title: st
   const nav = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const sections = items.map((i) => document.getElementById(i.id)).filter((el): el is HTMLElement => !!el);
-    // 화면 위쪽 1/3 지점을 지나는 섹션을 지금 섹션으로
-    const io = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (hit) setActive(hit.target.id);
-      },
-      { rootMargin: '-30% 0px -65% 0px' },
-    );
-    sections.forEach((s) => io.observe(s));
-    return () => io.disconnect();
+    // 화면 위쪽 1/3 지점을 지난 마지막 섹션을 지금 섹션으로. 첫 섹션보다 위에 있으면 아무것도 강조하지 않는다
+    const update = () => {
+      const line = window.innerHeight / 3;
+      let current: string | null = null;
+      for (const { id } of items) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      // 마지막 섹션은 짧아 기준선까지 올라오지 못할 수 있다
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom && window.scrollY > 0) current = items[items.length - 1].id;
+      setActive(current);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, [items]);
 
   useEffect(() => {
     const el = nav.current;
-    const link = el?.querySelector<HTMLElement>(`a[href="#${active}"]`);
-    if (!el || !link || el.scrollWidth <= el.clientWidth) return;
-    el.scrollTo({ left: link.offsetLeft - (el.clientWidth - link.offsetWidth) / 2, behavior: 'smooth' });
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    const link = active ? el.querySelector<HTMLElement>(`a[href="#${active}"]`) : null;
+    el.scrollTo({ left: link ? link.offsetLeft - (el.clientWidth - link.offsetWidth) / 2 : 0, behavior: 'smooth' });
   }, [active]);
 
   return (
     <nav ref={nav} className={styles.toc} aria-label="기능">
       {items.map((i) => (
-        <a key={i.id} href={`#${i.id}`} className={i.id === active ? styles.tocActive : undefined} aria-current={i.id === active ? 'true' : undefined}>
+        <a
+          key={i.id}
+          href={`#${i.id}`}
+          className={i.id === active ? styles.tocActive : undefined}
+          aria-current={i.id === active ? 'location' : undefined}
+        >
           {i.title}
         </a>
       ))}

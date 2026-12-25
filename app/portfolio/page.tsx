@@ -42,7 +42,7 @@ export default async function Portfolio() {
   const widths = await thumbnailWidths(videoIds);
 
   return (
-    <main className="container has-toc">
+    <main id="main" className="container has-toc">
       <header className="hero">
         <p className="eyebrow reveal" style={step(0)}>01 · Portfolio</p>
         <h1 className="reveal" style={step(1)}>작업 포트폴리오</h1>

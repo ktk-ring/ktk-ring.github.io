@@ -13,7 +13,7 @@ const step = (i: number) => ({ '--i': i }) as React.CSSProperties;
 
 export default function NotFound() {
   return (
-    <main className="container">
+    <main id="main" className="container">
       <header className="hero">
         <p className="eyebrow reveal" style={step(0)}>404</p>
         <h1 className="reveal" style={step(1)}>페이지를 찾을 수 없음</h1>

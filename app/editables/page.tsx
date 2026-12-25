@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import EditablesDownload from '../../components/EditablesDownload';
 import EditablesToc from '../../components/EditablesToc';
+import ShotViewer from '../../components/ShotViewer';
 import styles from '../../styles/Editables.module.css';
 
 const TITLE = 'Editables | make editable';
@@ -44,11 +45,12 @@ const MODULES: Module[] = [
     title: '미디어',
     lead: '영상과 이미지를 확인하고 원하는 형식으로 바꿉니다. 파일 목록 하나로 미리보기 · 인코딩 · 비교를 오가며 씁니다.',
     points: [
-      '프레임 단위 미리보기 · 구간 지정 · 지금 화면 PNG · 구간 GIF와 영상 · 저장되는 프레임 번호 표시',
-      'Writables에 올리기: 영상 · 이미지 시퀀스를 리뷰용 MP4로 변환해 새 버전으로 올리기 · 렌더 파일과 같은 프레임 번호',
+      '프레임 단위 미리보기 · 크게 보기 · 지금 화면 PNG · 구간 GIF와 영상 · 저장되는 프레임 번호 표시',
+      'Writables에 올리기: 영상 · 이미지 시퀀스를 리뷰용 MP4로 변환해 새 버전으로 올리기 · 렌더 파일과 같은 프레임 번호 · 올릴 곳은 샷 번호로 찾기',
       'MP4 · MOV · MKV · WebM · GIF 일괄 변환 · 프리셋 · 오디오와 자막 트랙 선택',
       '영상 ↔ PNG · JPG · TIFF · EXR 이미지 시퀀스 · 빠진 프레임 알림',
-      '렌더 점검: 렌더 폴더의 시퀀스마다 빠진 프레임 · 빈 파일 · 깨진 파일 · 해상도가 다른 프레임 찾기 · 한 번에 정밀 검사',
+      '이미지 일괄 변환: PNG · JPG · WebP · TIFF · AVIF · EXR · 크기와 품질 지정',
+      '렌더 점검: 렌더 폴더의 시퀀스마다 빠진 프레임 · 빈 파일 · 깨진 파일 · 해상도가 다른 프레임 찾기 · 다시 렌더할 프레임 번호 복사',
       '최대 9개 영상을 격자나 A/B 분할로 동시에 재생하고 영상 · 이미지로 저장',
       '색 변환: 리니어 EXR · ACEScct를 ACES 1.2 · 1.3 · 2.0 출력 변환으로 보기 · 변환 · UE5용 OCIO 설정 내보내기',
       'HDR 영상은 SDR로 바꿔 미리보기 · 변환',
@@ -80,6 +82,7 @@ const MODULES: Module[] = [
       '찾아 바꾸기 · 앞뒤에 붙이기 · 번호(폴더마다 새로 매기기) · 대소문자 · 공백과 특수문자 정리',
       'UE5 네이밍: 파일 종류에 맞는 T_ · SM_ · A_ 접두사와 텍스처 접미사',
       '시퀀스 재번호 · 엑셀로 정리한 이름 표(CSV)대로 바꾸기',
+      '파일마다 바뀌는 글자 강조 · 바꾸지 않을 파일 제외',
       '원본은 그대로 두고 새 이름으로 사본 만들기',
     ],
     shots: [
@@ -95,7 +98,8 @@ const MODULES: Module[] = [
     lead: '팀 저장소의 파일을 받고, 올리고, 잠급니다. Windows는 svn이 함께 설치되어 따로 준비할 것이 없습니다.',
     points: [
       '바뀐 파일 확인 · 커밋 · 업데이트 · 잠금 · 되돌리기 · 충돌 해결 · 바뀐 내용 보기',
-      '업데이트하기 전에 충돌할 파일 알림 · 선택하지 않은 내 파일은 휴지통에 보관',
+      '업데이트하기 전에 충돌할 파일 알림 · 겹친 변경을 누가 언제 올렸는지 표시 · 선택하지 않은 내 파일은 휴지통에 보관',
+      '기록에서 파일을 이전 버전으로 되돌리기',
       '아직 수정하지 않은 파일도 전체 파일에서 찾아 먼저 잠그기',
       '저장소 전체 잠금 현황 · 오래된 잠금 정리',
       'UE5 에셋 잠금 필수 · 팀 저장소 받기 · 팀 설정 준비',
@@ -130,7 +134,7 @@ const MODULES: Module[] = [
     id: 'pipeline',
     title: '3D 뷰어',
     lead: 'FBX · OBJ · glTF · STL 모델을 열어 실제 크기 · 폴리곤 수 · 재질 · UV를 확인합니다.',
-    points: ['재질 · 점토 · UV 체커 · Normal 보기 · 와이어프레임', '원본 단위를 고르면 실제 크기 표시', '메시별 UV 펼침과 0~1 밖 표시', '재질마다 쓰는 텍스처 표시 · 찾지 못한 텍스처는 폴더를 선택해 연결'],
+    points: ['재질 · 점토 · UV 체커 · Normal 보기 · 와이어프레임', '원본 단위를 고르면 실제 크기 표시', '메시별 UV 펼침과 0~1 밖 표시', '재질마다 쓰는 텍스처 표시 · 찾지 못한 텍스처는 폴더를 선택해 연결', '모델을 다시 내보내면 자동으로 다시 읽기'],
     shots: [
       [
         { src: 'pipeline-viewer', caption: '3D 뷰어' },
@@ -140,12 +144,16 @@ const MODULES: Module[] = [
   },
 ];
 
+const TOC = [...MODULES.map((m) => ({ id: m.id, title: m.title })), { id: 'more', title: '그 밖에' }, { id: 'install', title: '설치' }];
+
 function Pair({ pair }: { pair: [Shot, Shot] }) {
   return (
     <div className={styles.pair}>
       {pair.map((s) => (
         <figure key={s.src} className={styles.shot}>
-          <img src={`/editables/${s.src}.webp`} alt={s.caption} width={1600} height={1000} loading="lazy" />
+          <a href={`/editables/${s.src}.webp`} data-shot={s.caption} className={styles.zoom} aria-label={`${s.caption} 화면 크게 보기`}>
+            <img src={`/editables/${s.src}.webp`} alt="" width={1600} height={1000} loading="lazy" />
+          </a>
           <figcaption>{s.caption}</figcaption>
         </figure>
       ))}
@@ -155,7 +163,7 @@ function Pair({ pair }: { pair: [Shot, Shot] }) {
 
 export default function EditablesPage() {
   return (
-    <main className={styles.page}>
+    <ShotViewer className={styles.page}>
       <section className={styles.hero}>
         <div className={`${styles.heroText} reveal`}>
           <img className={styles.logo} src="/editables/icon.svg" alt="" width={88} height={88} />
@@ -169,11 +177,13 @@ export default function EditablesPage() {
           <EditablesDownload />
         </div>
         <figure className={`${styles.heroShot} reveal`} style={{ ['--i' as string]: 2 }}>
-          <img src="/editables/home.webp" alt="Editables 홈 화면" width={1600} height={1000} />
+          <a href="/editables/home.webp" data-shot="홈" className={styles.zoom} aria-label="Editables 홈 화면 크게 보기">
+            <img src="/editables/home.webp" alt="" width={1600} height={1000} />
+          </a>
         </figure>
       </section>
 
-      <EditablesToc items={[...MODULES.map((m) => ({ id: m.id, title: m.title })), { id: 'install', title: '설치' }]} />
+      <EditablesToc items={TOC} />
 
       {MODULES.map((m) => (
         <section key={m.id} id={m.id} className={styles.module} style={m.shots.length === 0 ? { paddingBottom: 56 } : undefined}>
@@ -192,14 +202,14 @@ export default function EditablesPage() {
         </section>
       ))}
 
-      <section className={styles.module}>
+      <section id="more" className={styles.module}>
         <div className={styles.moduleText}>
           <h2>그 밖에</h2>
           <ul>
             <li>자주 쓰는 설정은 프리셋으로 저장하고, 파일이나 팀 공유 폴더로 팀원과 함께 씁니다.</li>
             <li>터미널 · 자동화 스크립트 · AI 에이전트에서 쓰는 명령줄 도구(editables-cli)가 함께 설치됩니다.</li>
             <li>실패한 작업은 작업 큐에서 다시 시도하고, 대기 중인 작업은 한 번에 취소합니다.</li>
-            <li>긴 작업이 끝나면 창이 뒤에 있어도 OS 알림으로 알려 줍니다.</li>
+            <li>다른 화면에 있어도 사이드바에서 남은 작업과 실패를 보고, 긴 작업이 끝나면 창이 뒤에 있어도 OS 알림으로 알려 줍니다.</li>
             <li>사이드바의 모듈은 끌어서 순서를 바꾸고, 목록은 키보드(↑↓ · Space · Enter)로도 고르고 체크합니다.</li>
             <li>설정 → 도움말 → 문제 보고에서 의견 · 오류를 바로 보낼 수 있습니다.</li>
           </ul>
@@ -239,6 +249,6 @@ export default function EditablesPage() {
           <a href="https://github.com/ktk-ring/editables-releases/blob/main/THIRD-PARTY-NOTICES.md">오픈소스 고지</a>에 있습니다.
         </p>
       </section>
-    </main>
+    </ShotViewer>
   );
 }

@@ -241,12 +241,9 @@
 }
 
 .doorServiceSummary {
-  overflow: hidden;
   font-size: 14px;
   line-height: 1.5;
   color: var(--muted);
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 .doorServiceArrow {
@@ -502,6 +499,7 @@
 
   .groupMore {
     margin-left: 0;
+    padding: 4px 0;
   }
 }
 

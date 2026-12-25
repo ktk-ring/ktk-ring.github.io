@@ -52,6 +52,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+        <a href="#main" className="skip">본문으로 건너뛰기</a>
         <SiteHeader />
         {children}
         <SiteFooter />

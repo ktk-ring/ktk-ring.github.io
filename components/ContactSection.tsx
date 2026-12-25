@@ -1,3 +1,5 @@
+import CopyButton from './CopyButton';
+
 interface ContactValue {
   value: string;
   href?: string;
@@ -35,7 +37,10 @@ export default function ContactSection() {
                     {v.value}
                   </a>
                 ) : (
-                  <p key={v.value}>{v.value}</p>
+                  <p key={v.value} className="contact-copy">
+                    {v.value}
+                    <CopyButton text={v.value} label={`${c.label} ID`} />
+                  </p>
                 ),
               )}
             </div>

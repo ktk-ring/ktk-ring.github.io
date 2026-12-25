@@ -9,5 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "https://www.ktkring.com/apps/", changeFrequency: "monthly", priority: 0.8 },
     { url: "https://www.ktkring.com/editables/", changeFrequency: "monthly", priority: 0.8 },
     { url: "https://www.ktkring.com/wordsalad/", changeFrequency: "yearly", priority: 0.5 },
+    { url: "https://www.ktkring.com/jiji-stop/", changeFrequency: "yearly", priority: 0.5 },
   ];
 }

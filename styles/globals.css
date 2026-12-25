@@ -70,6 +70,38 @@ body {
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* 한글이 낱말 중간에서 줄바꿈되지 않게. 긴 주소 등은 넘치지 않게 끊는다 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 키보드로 들어왔을 때만 보이는 본문 바로가기 */
+.skip {
+  position: fixed;
+  top: 12px;
+  left: var(--gutter);
+  z-index: 20;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+  transform: translateY(-80px);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip:focus-visible {
+  transform: none;
 }
 
 /* 영상 창이 열려 있는 동안 뒤 페이지 스크롤을 막는다. 스크롤바 자리는 남겨 화면이 밀리지 않게 한다 */
@@ -320,7 +352,7 @@ img {
   box-shadow: none;
 }
 
-.contact li span {
+.contact li > span {
   flex: 0 0 96px;
   font-size: 14px;
   color: var(--muted);
@@ -331,6 +363,41 @@ img {
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
+}
+
+.contact-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.copy {
+  min-width: 62px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  background: var(--glass);
+  box-shadow: var(--glass-edge);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .copy:hover {
+    color: var(--fg);
+    background: var(--glass-hover);
+  }
+}
+
+.copy:active {
+  transform: scale(0.96);
 }
 
 .contact a {
@@ -386,7 +453,20 @@ img {
     gap: 16px;
   }
 
-  .contact li span {
+  .contact li > span {
     flex-basis: 72px;
+  }
+
+  /* 손가락으로 누를 자리 */
+  .contact-values {
+    gap: 0;
+  }
+
+  .contact a {
+    padding: 5px 0;
+  }
+
+  .copy {
+    padding: 8px 12px;
   }
 }

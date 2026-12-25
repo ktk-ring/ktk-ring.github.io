@@ -26,7 +26,7 @@ export default async function Home() {
   const widths = await thumbnailWidths(previews.map((p) => p.id));
 
   return (
-    <main className="container">
+    <main id="main" className="container">
       <LegacyRedirect />
 
       <header className={`hero ${styles.hero}`}>

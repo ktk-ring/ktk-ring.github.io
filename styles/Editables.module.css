@@ -70,6 +70,32 @@
   box-shadow: var(--glass-edge), var(--glass-drop);
 }
 
+/* 스크린샷: 누르면 크게 보기 */
+.zoom {
+  display: block;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+
+.zoom img {
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .zoom:hover img {
+    transform: translateY(var(--lift));
+    box-shadow: var(--glass-edge), var(--glass-drop-lift);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom:hover img {
+    transform: none;
+  }
+}
+
 /* ---------------------------------------------------------------- 다운로드 */
 
 .download {
@@ -113,14 +139,16 @@
 .page .primary {
   background: var(--ed-accent-strong);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  /* 앱의 강조 버튼처럼 어두운 글자 (흰 글자는 이 바탕에서 대비가 낮다) */
+  color: #0e0e11;
 }
 
 .page .primary:hover {
   background: #8d9bff;
 }
 
-.primary small {
-  color: rgba(255, 255, 255, 0.82);
+.page .primary small {
+  color: rgba(14, 14, 17, 0.84);
 }
 
 .downloadNote {
@@ -318,6 +346,12 @@
 @media (max-width: 720px) {
   .pair {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 손가락으로 누를 자리 */
+  .downloadNote a {
+    display: inline-block;
+    padding: 5px 0;
   }
 
   /* 휴대폰: 한 줄로 두고 옆으로 넘김 (두 줄이면 위에 붙었을 때 화면을 너무 가림) */

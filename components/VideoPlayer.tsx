@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { CLOSE_MS, EASE_IN_OUT, EASE_OUT, OPEN_MS, reducedMotion, transformTo } from './thumbMotion';
 import styles from '../styles/VideoPlayer.module.css';
 
 export interface PlayingVideo {
@@ -10,20 +11,6 @@ export interface PlayingVideo {
   href: string;
   /** 누른 카드의 썸네일. 여기서 커지고, 닫으면 여기로 돌아간다 */
   thumb: HTMLImageElement;
-}
-
-const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
-const EASE_IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)';
-const OPEN_MS = 640;
-const CLOSE_MS = 440;
-
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/** 플레이어를 썸네일 자리에 겹쳐 놓는 transform (둘 다 16:9라 찌그러지지 않는다) */
-function transformTo(thumb: HTMLElement, stage: HTMLElement) {
-  const a = thumb.getBoundingClientRect();
-  const b = stage.getBoundingClientRect();
-  return `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width})`;
 }
 
 /**
@@ -124,9 +111,9 @@ export default function VideoPlayer({ video, onClosed }: { video: PlayingVideo; 
       e.preventDefault();
       close();
     };
-    // 브라우저가 강제로 닫은 경우
+    // 브라우저가 강제로 닫은 경우. close 이벤트는 늦게 오므로, 개발 모드(StrictMode)에서 닫았다가 바로 다시 연 창은 건너뛴다
     const onClose = () => {
-      if (!closing.current) onClosed();
+      if (!closing.current && !dialog.open) onClosed();
     };
     dialog.addEventListener('cancel', onCancel);
     dialog.addEventListener('close', onClose);
