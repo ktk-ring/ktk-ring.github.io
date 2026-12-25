@@ -28,11 +28,23 @@ type Module = { id: string; title: string; lead: string; points: string[]; shots
 
 const MODULES: Module[] = [
   {
+    id: 'home',
+    title: '홈',
+    lead: '하던 작업과 진행 상황, 팀 저장소를 한 화면에서 보고 바로 이어서 합니다.',
+    points: [
+      '이어서 하기: 마지막으로 열었던 목록을 그대로 불러오기',
+      '진행 중인 작업과 최근 결과 · 실패한 작업은 그 자리에서 다시 시도',
+      '팀 저장소의 내 변경 · 받을 것 · 내 잠금 · Writables 내 업무와 기한',
+      '파일이나 폴더를 놓으면 맞는 모듈에서 열기',
+    ],
+    shots: [],
+  },
+  {
     id: 'media',
     title: '미디어',
     lead: '영상과 이미지를 확인하고 원하는 형식으로 바꿉니다. 파일 목록 하나로 미리보기 · 인코딩 · 비교를 오가며 씁니다.',
     points: [
-      '프레임 단위 미리보기 · 구간 지정 · 지금 화면 PNG · 구간 GIF와 영상',
+      '프레임 단위 미리보기 · 구간 지정 · 지금 화면 PNG · 구간 GIF와 영상 · 저장되는 프레임 번호 표시',
       'Writables에 올리기: 영상 · 이미지 시퀀스를 리뷰용 MP4로 변환해 새 버전으로 올리기 · 렌더 파일과 같은 프레임 번호',
       'MP4 · MOV · MKV · WebM · GIF 일괄 변환 · 프리셋 · 오디오와 자막 트랙 선택',
       '영상 ↔ PNG · JPG · TIFF · EXR 이미지 시퀀스 · 빠진 프레임 알림',
@@ -63,9 +75,9 @@ const MODULES: Module[] = [
   {
     id: 'renamer',
     title: '리네이머',
-    lead: '여러 파일의 이름을 규칙대로 한 번에 바꿉니다. 바뀔 이름을 미리 보고 적용하며, 적용한 뒤에도 되돌릴 수 있습니다.',
+    lead: '여러 파일의 이름을 규칙대로 한 번에 바꿉니다. 바뀔 이름을 미리 보고 적용하며, 적용한 뒤에도 전부 또는 일부만 되돌릴 수 있습니다.',
     points: [
-      '찾아 바꾸기 · 앞뒤에 붙이기 · 번호 · 대소문자 · 공백과 특수문자 정리',
+      '찾아 바꾸기 · 앞뒤에 붙이기 · 번호(폴더마다 새로 매기기) · 대소문자 · 공백과 특수문자 정리',
       'UE5 네이밍: 파일 종류에 맞는 T_ · SM_ · A_ 접두사와 텍스처 접미사',
       '시퀀스 재번호 · 엑셀로 정리한 이름 표(CSV)대로 바꾸기',
       '원본은 그대로 두고 새 이름으로 사본 만들기',
@@ -83,6 +95,7 @@ const MODULES: Module[] = [
     lead: '팀 저장소의 파일을 받고, 올리고, 잠급니다. Windows는 svn이 함께 설치되어 따로 준비할 것이 없습니다.',
     points: [
       '바뀐 파일 확인 · 커밋 · 업데이트 · 잠금 · 되돌리기 · 충돌 해결 · 바뀐 내용 보기',
+      '업데이트하기 전에 충돌할 파일 알림 · 선택하지 않은 내 파일은 휴지통에 보관',
       '아직 수정하지 않은 파일도 전체 파일에서 찾아 먼저 잠그기',
       '저장소 전체 잠금 현황 · 오래된 잠금 정리',
       'UE5 에셋 잠금 필수 · 팀 저장소 받기 · 팀 설정 준비',
@@ -99,9 +112,9 @@ const MODULES: Module[] = [
   {
     id: 'texture',
     title: '텍스처 도구',
-    lead: '베이스 컬러(또는 하이트) 이미지 한 장으로 PBR 맵을 만들고, 구 · 큐브 · 평면에 입혀 바로 확인합니다.',
+    lead: 'Base Color(또는 Height) 이미지 한 장으로 PBR 맵을 만들고, 구 · 큐브 · 평면에 입혀 바로 확인합니다.',
     points: [
-      '노멀 · 하이트 · 러프니스 · AO · ORM 맵',
+      'Normal · Height · Roughness · AO · ORM 맵 · 프리셋 값과 고친 값을 버튼 하나로 비교',
       '이어 붙여도 이음매가 보이지 않는 심리스 타일',
       '여러 이미지의 채널을 골라 한 장으로 합치는 채널 패킹',
       '언리얼 이름 규칙(T_이름_N)으로 PNG · TGA · TIFF 저장',
@@ -117,7 +130,7 @@ const MODULES: Module[] = [
     id: 'pipeline',
     title: '3D 뷰어',
     lead: 'FBX · OBJ · glTF · STL 모델을 열어 실제 크기 · 폴리곤 수 · 재질 · UV를 확인합니다.',
-    points: ['재질 · 점토 · UV 체커 · 노멀 보기 · 와이어프레임', '원본 단위를 고르면 실제 크기 표시', '메시별 UV 펼침과 0~1 밖 표시'],
+    points: ['재질 · 점토 · UV 체커 · Normal 보기 · 와이어프레임', '원본 단위를 고르면 실제 크기 표시', '메시별 UV 펼침과 0~1 밖 표시', '재질마다 쓰는 텍스처 표시 · 찾지 못한 텍스처는 폴더를 선택해 연결'],
     shots: [
       [
         { src: 'pipeline-viewer', caption: '3D 뷰어' },
@@ -163,7 +176,7 @@ export default function EditablesPage() {
       <EditablesToc items={[...MODULES.map((m) => ({ id: m.id, title: m.title })), { id: 'install', title: '설치' }]} />
 
       {MODULES.map((m) => (
-        <section key={m.id} id={m.id} className={styles.module}>
+        <section key={m.id} id={m.id} className={styles.module} style={m.shots.length === 0 ? { paddingBottom: 56 } : undefined}>
           <div className={styles.moduleText}>
             <h2>{m.title}</h2>
             <p>{m.lead}</p>
@@ -187,8 +200,8 @@ export default function EditablesPage() {
             <li>터미널 · 자동화 스크립트 · AI 에이전트에서 쓰는 명령줄 도구(editables-cli)가 함께 설치됩니다.</li>
             <li>실패한 작업은 작업 큐에서 다시 시도하고, 대기 중인 작업은 한 번에 취소합니다.</li>
             <li>긴 작업이 끝나면 창이 뒤에 있어도 OS 알림으로 알려 줍니다.</li>
-            <li>사이드바의 모듈은 끌어서 순서를 바꾸고, 목록은 키보드(↑↓ · Enter)로도 고릅니다.</li>
-            <li>설정 → 앱 정보 → 문제 보고에서 의견 · 오류를 바로 보낼 수 있습니다.</li>
+            <li>사이드바의 모듈은 끌어서 순서를 바꾸고, 목록은 키보드(↑↓ · Space · Enter)로도 고르고 체크합니다.</li>
+            <li>설정 → 도움말 → 문제 보고에서 의견 · 오류를 바로 보낼 수 있습니다.</li>
           </ul>
         </div>
       </section>
