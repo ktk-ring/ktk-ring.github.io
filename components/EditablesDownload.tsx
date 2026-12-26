@@ -15,6 +15,18 @@ type Release = { tag_name: string; published_at: string; assets: Asset[] };
 
 const mb = (n: number) => `${Math.round(n / 1048576)}MB`;
 
+/** 휴대폰에서만 보인다: 여기서는 설치할 수 없으므로 설명과 설치 파일이 함께 있는 릴리스 저장소로 보낸다 */
+function PhoneLink() {
+  return (
+    <div className={styles.phone}>
+      <a className={styles.repo} href={`https://github.com/${REPO}`}>
+        GitHub에서 보기
+      </a>
+      <p>PC에 설치하는 앱입니다.</p>
+    </div>
+  );
+}
+
 export default function EditablesDownload() {
   const [release, setRelease] = useState<Release | null>(null);
 
@@ -31,6 +43,7 @@ export default function EditablesDownload() {
 
   return (
     <div className={styles.download}>
+      <PhoneLink />
       <div className={styles.downloadButtons}>
         <a className={`${styles.button} ${styles.primary}`} href={win?.browser_download_url ?? LATEST}>
           <span>Windows용 다운로드</span>

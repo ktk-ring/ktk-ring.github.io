@@ -168,6 +168,7 @@
 .shotStage img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
 }
 
 .shotCaption {
@@ -216,5 +217,23 @@
 
   .shotCaption .button {
     flex: 1;
+  }
+}
+
+/* 낮은 화면(크게 확대 · 휴대폰 가로): 높이에 맞추면 본문 그림보다 작아지므로 폭을 채우고 위아래로 넘겨 본다 */
+@media (max-height: 560px) and (orientation: landscape) {
+  .shotLayout {
+    --stage-w: calc(100vw - 2 * var(--gutter));
+  }
+
+  .shotStage {
+    aspect-ratio: auto;
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .shotStage img {
+    height: auto;
   }
 }

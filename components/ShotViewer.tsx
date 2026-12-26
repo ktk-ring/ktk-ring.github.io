@@ -8,6 +8,10 @@ import { CLOSE_MS, EASE_IN_OUT, EASE_OUT, OPEN_MS, reducedMotion, transformTo } 
 import styles from '../styles/VideoPlayer.module.css';
 
 const captionOf = (link: HTMLAnchorElement) => link.dataset.shot ?? '';
+const altOf = (link: HTMLAnchorElement) => link.dataset.alt ?? captionOf(link);
+
+/** 그림이 화면보다 넓어 옆으로 밀어 보는 중인지 (휴대폰) */
+const pans = (stage: HTMLElement | null) => !!stage && (stage.scrollWidth > stage.clientWidth + 4 || stage.scrollHeight > stage.clientHeight + 4);
 
 /** 휴대폰에서는 그림을 화면보다 넓게 두고 옆으로 넘겨 보므로 비율이 달라 커지는 움직임을 쓸 수 없다 */
 const sameRatio = (a: HTMLElement, b: HTMLElement) =>
@@ -25,6 +29,7 @@ function Viewer({ links, start, onClosed }: { links: HTMLAnchorElement[]; start:
   const captionRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const closing = useRef(false);
+  const dir = useRef(0);
   const [index, setIndex] = useState(start);
   const link = links[index];
 
@@ -61,14 +66,21 @@ function Viewer({ links, start, onClosed }: { links: HTMLAnchorElement[]; start:
     };
   }, [links, start]);
 
-  // 넘긴 그림은 왼쪽 끝부터 보여 준다 (휴대폰)
+  // 넘긴 그림은 왼쪽 끝부터 보여 주고, 넘긴 방향에서 살짝 밀려 들어온다
   useLayoutEffect(() => {
-    if (stageRef.current) stageRef.current.scrollLeft = 0;
+    const stage = stageRef.current;
+    if (!stage) return;
+    stage.scrollLeft = 0;
+    stage.scrollTop = 0;
+    if (dir.current && !reducedMotion())
+      stage.querySelector('img')?.animate([{ opacity: 0, transform: `translateX(${dir.current * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE_OUT });
   }, [index]);
 
   const move = useCallback(
     (by: number) => {
-      if (!closing.current) setIndex((i) => (i + by + links.length) % links.length);
+      if (closing.current) return;
+      setIndex((i) => (i + by + links.length) % links.length);
+      dir.current = by;
     },
     [links],
   );
@@ -108,6 +120,17 @@ function Viewer({ links, start, onClosed }: { links: HTMLAnchorElement[]; start:
       if (!closing.current && !dialog.open) onClosed();
     };
     const onKey = (e: KeyboardEvent) => {
+      const stage = stageRef.current;
+      const by = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+      // 그림이 화면보다 넓으면 먼저 옆으로 밀고, 끝에서 다음 그림으로
+      if (by && stage && stage.scrollWidth > stage.clientWidth + 4) {
+        const room = by > 0 ? stage.scrollWidth - stage.clientWidth - stage.scrollLeft : stage.scrollLeft;
+        if (room > 4) {
+          stage.scrollBy({ left: by * stage.clientWidth * 0.7, behavior: reducedMotion() ? 'auto' : 'smooth' });
+          e.preventDefault();
+          return;
+        }
+      }
       if (e.key === 'ArrowLeft') move(-1);
       else if (e.key === 'ArrowRight') move(1);
       else return;
@@ -127,9 +150,9 @@ function Viewer({ links, start, onClosed }: { links: HTMLAnchorElement[]; start:
     <dialog ref={dialogRef} className={styles.dialog} aria-label="스크린샷 크게 보기">
       <div ref={scrimRef} className={styles.scrim} onClick={close} />
       <div className={`${styles.layout} ${styles.shotLayout}`}>
-        <div ref={stageRef} className={`${styles.stage} ${styles.shotStage}`} onClick={close}>
+        <div ref={stageRef} className={`${styles.stage} ${styles.shotStage}`} onClick={() => !pans(stageRef.current) && close()}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img key={index} src={link.href} alt={captionOf(link)} width={1600} height={1000} />
+          <img key={index} src={link.href} alt={altOf(link)} width={1600} height={1000} />
         </div>
         <div ref={captionRef} className={`${styles.caption} ${styles.shotCaption}`}>
           <p aria-live="polite">
@@ -159,16 +182,28 @@ function Viewer({ links, start, onClosed }: { links: HTMLAnchorElement[]; start:
 export default function ShotViewer({ className, children }: { className?: string; children: React.ReactNode }) {
   const rootRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState<{ links: HTMLAnchorElement[]; start: number } | null>(null);
-  const onClosed = useCallback(() => setOpen(null), []);
+  const onClosed = useCallback(() => {
+    setOpen(null);
+    if (history.state?.shot) history.back();
+  }, []);
 
   const onClick = (e: React.MouseEvent) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-shot]');
     if (!link || !rootRef.current) return;
     e.preventDefault();
-    const links = Array.from(rootRef.current.querySelectorAll<HTMLAnchorElement>('a[data-shot]'));
+    const links = Array.from(rootRef.current.querySelectorAll<HTMLAnchorElement>('a[data-shot]:not([aria-hidden])'));
     setOpen({ links, start: links.indexOf(link) });
+    // "뒤로"를 누르면 페이지를 떠나지 않고 창만 닫히게
+    history.pushState({ ...history.state, shot: true }, '');
   };
+
+  useEffect(() => {
+    if (!open) return;
+    const onPop = () => setOpen(null);
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [open]);
 
   return (
     <>
