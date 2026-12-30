@@ -43,7 +43,7 @@ export const serviceGroups: ServiceGroup[] = [
       },
       {
         name: 'Writables',
-        summary: '팀 문서 · 업무 데이터베이스 · 캘린더 · 영상 리뷰를 한곳에 모은 작업 공간 (초대 방식)',
+        summary: '팀 문서 · 업무 데이터베이스 · 캘린더 · 영상과 이미지 리뷰를 한곳에 모은 작업 공간 (초대 방식)',
         href: 'https://me-writables.ktkring.workers.dev/',
         platform: '웹 · 휴대폰 · Windows · macOS',
         icon: '/apps/writables.svg',
